@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Daimii 💙</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(ellipse at top,#0a1a3f 0%,#050d24 50%,#020617 100%);color:#e8f0ff;overflow:hidden;position:relative}
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;width:3px;height:3px;background:#7fb8ff;border-radius:50%;box-shadow:0 0 8px 2px rgba(127,184,255,.6);animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.8}90%{opacity:.6}100%{transform:translateY(-100vh) scale(.5);opacity:0}}
+.music-btn{position:fixed;top:16px;right:16px;z-index:50;background:rgba(30,60,120,.5);border:1px solid rgba(127,184,255,.4);color:#cfe3ff;padding:10px 16px;border-radius:999px;font-size:13px;cursor:pointer;backdrop-filter:blur(8px);transition:.3s;display:none}
+.music-btn.show{display:block}
+.music-btn:hover{background:rgba(50,90,170,.6)}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:30px 22px;opacity:0;pointer-events:none;transition:opacity .7s ease,transform .7s ease;transform:translateY(20px);z-index:2;overflow-y:auto}
+.screen.active{opacity:1;pointer-events:auto;transform:translateY(0)}
+.screen-inner{max-width:620px;width:100%;text-align:center;margin:auto}
+.intro-line{width:60px;height:1px;background:linear-gradient(90deg,transparent,#7fb8ff,transparent);margin:0 auto 28px}
+.intro-eyebrow{font-size:12px;letter-spacing:6px;text-transform:uppercase;color:#7fb8ff;margin-bottom:22px;opacity:.9}
+.intro-name{font-size:clamp(52px,15vw,96px);font-weight:800;line-height:1;background:linear-gradient(135deg,#e8f0ff 0%,#7fb8ff 50%,#4d8dff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(77,141,255,.45));margin-bottom:6px}
+.intro-sub{font-size:15px;color:#a8c6f0;letter-spacing:2px;margin-bottom:40px;font-weight:300}
+.intro-script{font-size:17px;color:#cfe3ff;font-style:italic;margin:20px auto 44px;max-width:360px;line-height:1.6;opacity:.9}
+.start-btn{background:transparent;border:1px solid rgba(127,184,255,.55);color:#cfe3ff;padding:15px 40px;border-radius:999px;font-size:14px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:.35s;font-weight:600;backdrop-filter:blur(6px)}
+.start-btn:hover{background:rgba(77,141,255,.18);border-color:#7fb8ff;box-shadow:0 0 30px rgba(77,141,255,.4);letter-spacing:4px}
+.panel{background:linear-gradient(160deg,rgba(20,40,90,.5),rgba(10,20,50,.35));border:1px solid rgba(127,184,255,.2);border-radius:22px;padding:34px 26px;backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)}
+.panel h2{font-size:21px;color:#e8f0ff;margin-bottom:16px;font-weight:700}
+.unmatched-text{font-size:15px;color:#cfe3ff;line-height:1.85;text-align:left}
+.unmatched-text p{margin-bottom:14px}
+.unmatched-text .hl{color:#9cc9ff;font-weight:600}
+.quiz-next{margin-top:26px;background:linear-gradient(135deg,#4d8dff,#6fb3ff);color:#fff;border:none;padding:13px 32px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 22px rgba(77,141,255,.45);letter-spacing:1px;font-family:inherit;transition:.3s}
+.quiz-next:hover{transform:scale(1.05)}
+.envelope{width:230px;height:156px;margin:0 auto;background:linear-gradient(160deg,#2456a8,#163a78);border:1px solid rgba(127,184,255,.4);border-radius:14px;position:relative;cursor:pointer;box-shadow:0 12px 40px rgba(0,0,0,.45);transition:transform .3s;overflow:hidden}
+.envelope:hover{transform:translateY(-5px) scale(1.02)}
+.envelope::before{content:'';position:absolute;top:0;left:0;right:0;height:94px;background:linear-gradient(160deg,#2f66c0,#1c4488);clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid rgba(127,184,255,.3);z-index:3;transition:transform .6s ease;transform-origin:top}
+.envelope.open::before{transform:rotateX(180deg)}
+.envelope .seal{position:absolute;top:64px;left:50%;transform:translateX(-50%);width:44px;height:44px;background:radial-gradient(circle at 30% 30%,#7fb8ff,#2f66c0);border-radius:50%;z-index:4;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 18px rgba(127,184,255,.6);transition:opacity .3s}
+.envelope.open .seal{opacity:0}
+.env-hint{font-size:12px;color:#6f8cb8;margin-top:16px;font-style:italic}
+.letter-box{display:none;margin-top:26px;background:linear-gradient(170deg,#eef4ff,#dbe7ff);color:#1a2a4a;border-radius:18px;padding:30px 24px;text-align:left;line-height:1.78;font-size:15px;box-shadow:0 20px 60px rgba(0,0,0,.5);max-height:55vh;overflow-y:auto}
+.letter-box.show{display:block;animation:letterIn .8s ease forwards}
+@keyframes letterIn{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+.letter-box h3{font-size:19px;color:#2456a8;margin-bottom:14px}
+.letter-box .sign{margin-top:20px;font-weight:700;color:#2456a8;text-align:right;font-size:16px}
+.letter-box .ps{margin-top:16px;font-size:13px;color:#4a6a9a;font-style:italic}
+.final-title{font-size:15px;letter-spacing:4px;text-transform:uppercase;color:#7fb8ff;margin-bottom:26px}
+.btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;min-height:60px}
+.btn{padding:15px 28px;border-radius:999px;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:transform .15s,box-shadow .3s;font-family:inherit}
+.btn-love{background:linear-gradient(135deg,#4d8dff,#6fb3ff);color:#fff;box-shadow:0 6px 24px rgba(77,141,255,.5)}
+.btn-love:hover{transform:scale(1.06);box-shadow:0 8px 34px rgba(77,141,255,.75)}
+.btn-not{background:rgba(40,60,110,.6);color:#9fb8dd;border:1px solid rgba(127,184,255,.3);position:relative;transition:transform .18s ease}
+.dodge-msg{font-size:12px;color:#6f8cb8;margin-top:18px;min-height:18px;font-style:italic}
+.blush-toon{margin:26px auto 0;width:130px;height:130px;display:none}
+.blush-toon.show{display:block;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.blush-caption{display:none;margin-top:14px;font-size:16px;color:#ffb8d4;font-weight:600}
+.blush-caption.show{display:block;animation:popIn .5s ease}
+.final-msg{display:none;margin-top:22px;font-size:15px;color:#cfe3ff;font-style:italic;line-height:1.7}
+.final-msg.show{display:block;animation:letterIn .8s ease}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
+@media(max-width:480px){.btn{padding:13px 20px;font-size:14px}.panel{padding:26px 18px}.letter-box{padding:24px 18px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<canvas id="confetti"></canvas>
+<button class="music-btn" id="musicBtn">🔇 mute music</button>
+
+<div class="screen active" id="screen1">
+  <div class="screen-inner">
+    <div class="intro-line"></div>
+    <div class="intro-eyebrow">a little something for</div>
+    <div class="intro-name">Daimii</div>
+    <div class="intro-sub">— on your 18th —</div>
+    <div class="intro-script">"eighteen years of you. and somehow, the best is still ahead."</div>
+    <button class="start-btn" id="startBtn">begin</button>
+    <div class="intro-line" style="margin-top:32px"></div>
+  </div>
+</div>
+
+<div class="screen" id="screen2">
+  <div class="screen-inner">
+    <div class="panel">
+      <h2>unmatched daimii 💙</h2>
+      <div class="unmatched-text">
+        <p>okay so before anything else — i have to say it. you're <span class="hl">unmatched</span>. genuinely. there's nobody else like you, and i'm not just saying that because it's your birthday.</p>
+        <p>we've had our moments, haven't we? arguments, silent treatments, the whole dramatic package. but here's the thing about us — <span class="hl">we always find our way back</span>. every single time. and honestly, that's what makes us us. anyone can be fine when things are easy. but we fix things. we talk it out (eventually 😌). that's rare.</p>
+        <p>and the way you show you care when i'm not even looking? that's the part nobody sees. the little things. the checking in. the way you show up when it matters. <span class="hl">you care so much more than you let on</span>, daimii, and i notice. i always notice.</p>
+        <p>so yeah. unmatched. that's you.</p>
+      </div>
+      <button class="quiz-next" id="next2">next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen3">
+  <div class="screen-inner">
+    <div class="panel">
+      <h2>a letter for you 💌</h2>
+      <p style="font-size:13px;color:#7f9dc8;margin-bottom:24px">tap the envelope — take your time with this one</p>
+      <div class="envelope" id="envelope"><div class="seal">💌</div></div>
+      <div class="env-hint" id="envHint">tap to open</div>
+      <div class="letter-box" id="letterBox">
+        <h3>Dear Daimii,</h3>
+        <p>okay so, eighteen. that's a whole thing. you're officially an adult now — which is wild, because you still act like a 12-year-old half the time. but honestly? it's kind of my favorite thing about you.</p>
+        <p style="margin-top:12px">funny how we only met a couple months ago and somehow you've already become such a normal part of my days. like, i notice when you're not around. which is annoying. i wasn't planning on that. 😭</p>
+        <p style="margin-top:12px">you're a weird one, daimii. in the best way. you make me laugh when i don't want to, you show up in ways i don't expect, and somehow you've made these few months feel like way longer — the good kind of longer.</p>
+        <p style="margin-top:12px">i don't know exactly what we are, and honestly i'm not in a rush to label it. but i know i like having you around. i know i like the way you care even when you pretend you don't. and i know i want to keep finding out what this is.</p>
+        <p style="margin-top:12px">so happy 18th, daimii. i hope this year is good to you. and maybe… a little good to us too. 😉</p>
+        <div class="sign">— your babygurl 💙</div>
+        <div class="ps">p.s. don't let this letter go to your head. (it's fine if it does a little.) 😏</div>
+      </div>
+      <button class="quiz-next" id="next3" style="margin-top:26px">one last thing →</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen4">
+  <div class="screen-inner">
+    <div class="panel">
+      <div class="final-title">so… one last question</div>
+      <h2 style="margin-bottom:22px">love me… love me not? 🌸</h2>
+      <p style="font-size:13px;color:#7f9dc8;margin-bottom:24px">there's only one right answer, and we both know it 😏</p>
+      <div class="btn-row" id="btnRow">
+        <button class="btn btn-love" id="loveBtn">I love you soo much 💙</button>
+        <button class="btn btn-not" id="notBtn">I like you as a friend</button>
+      </div>
+      <div class="dodge-msg" id="dodgeMsg"></div>
+      <svg class="blush-toon" id="blushToon" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="78" fill="#ffd9e8" stroke="#ff9ec4" stroke-width="3"/>
+        <circle cx="72" cy="90" r="9" fill="#3a2a3a"/><circle cx="128" cy="90" r="9" fill="#3a2a3a"/>
+        <circle cx="75" cy="87" r="3" fill="#fff"/><circle cx="131" cy="87" r="3" fill="#fff"/>
+        <ellipse cx="58" cy="118" rx="14" ry="9" fill="#ff9ec4" opacity=".85"/>
+        <ellipse cx="142" cy="118" rx="14" ry="9" fill="#ff9ec4" opacity=".85"/>
+        <path d="M85 122 Q100 138 115 122" stroke="#3a2a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="30" y="45" font-size="22">✨</text><text x="150" y="50" font-size="18">💙</text><text x="160" y="160" font-size="16">✨</text>
+      </svg>
+      <div class="blush-caption" id="blushCaption">knew it. 😏💙</div>
+      <div class="final-msg" id="finalMsg">happy 18th, daimii — glad the universe put you in my life 💙</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const particleBox=document.getElementById('particles');
+for(let i=0;i<40;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.bottom='-10px';p.style.animationDuration=(6+Math.random()*8)+'s';p.style.animationDelay=(Math.random()*8)+'s';p.style.width=p.style.height=(2+Math.random()*3)+'px';particleBox.appendChild(p);}
+
+// ===== HAPPY BIRTHDAY MUSIC (Web Audio bells) =====
+let audioCtx, musicOn=false, masterGain, loopTimer, started=false;
+const musicBtn=document.getElementById('musicBtn');
+
+const N = {
+  G4:392.00, A4:440.00, B4:493.88, C5:523.25, D5:587.33,
+  E5:659.25, F5:698.46, G5:783.99, C4:261.63, F4:349.23
+};
+const melody = [
+  [N.C4,0.75],[N.C4,0.25],[N.D5,1],[N.C4,1],[N.F5,1],[N.E5,2],
+  [N.C4,0.75],[N.C4,0.25],[N.D5,1],[N.C4,1],[N.G5,1],[N.F5,2],
+  [N.C4,0.75],[N.C4,0.25],[N.C5,1],[N.A4,1],[N.F5,1],[N.E5,1],[N.D5,1],
+  [N.B4,0.75],[N.B4,0.25],[N.A4,1],[N.F5,1],[N.G5,1],[N.F5,2]
+];
+const BEAT = 0.55;
+
+function playNote(freq, when, dur) {
+  const t = when;
+  const osc = audioCtx.createOscillator();
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.16, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.6);
+  const osc2 = audioCtx.createOscillator();
+  osc2.type = 'sine';
+  osc2.frequency.value = freq * 2;
+  const g2 = audioCtx.createGain();
+  g2.gain.setValueAtTime(0, t);
+  g2.gain.linearRampToValueAtTime(0.05, t + 0.02);
+  g2.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.4);
+  osc.connect(g).connect(masterGain);
+  osc2.connect(g2).connect(masterGain);
+  osc.start(t); osc2.start(t);
+  osc.stop(t + dur + 0.8); osc2.stop(t + dur + 0.8);
+}
+
+function playMelodyOnce() {
+  if (!musicOn) return;
+  let when = audioCtx.currentTime + 0.1;
+  let total = 0;
+  melody.forEach(([freq, beats]) => {
+    playNote(freq, when, beats * BEAT);
+    when += beats * BEAT;
+    total += beats * BEAT;
+  });
+  loopTimer = setTimeout(() => {
+    if (musicOn) playMelodyOnce();
+  }, (total + 2.5) * 1000);
+}
+
+function startMusic() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.0;
+    masterGain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  musicOn = true;
+  started = true;
+  masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+  masterGain.gain.linearRampToValueAtTime(0.55, audioCtx.currentTime + 1.5);
+  musicBtn.classList.add('show');
+  musicBtn.textContent = '🔇 mute music';
+  setTimeout(() => playMelodyOnce(), 300);
+}
+
+function stopMusic() {
+  musicOn = false;
+  clearTimeout(loopTimer);
+  if (masterGain) {
+    masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 0.6);
+  }
+}
+
+musicBtn.addEventListener('click', () => {
+  if (musicOn) { stopMusic(); musicBtn.textContent = '🎵 play music'; }
+  else { startMusic(); }
+});
+
+// ===== CONFETTI =====
+const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');let confetti=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}resize();addEventListener('resize',resize);
+const colors=['#4d8dff','#7fb8ff','#9cc9ff','#ffffff','#ff9ec4','#ffb8d4'];
+function burst(x,y,n=90){for(let i=0;i<n;i++){confetti.push({x,y,vx:(Math.random()-.5)*12,vy:(Math.random()-.9)*12,size:4+Math.random()*6,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,life:1});}}
+function loop(){ctx.clearRect(0,0,canvas.width,canvas.height);for(let i=confetti.length-1;i>=0;i--){const c=confetti[i];c.x+=c.vx;c.y+=c.vy;c.vy+=.35;c.vx*=.99;c.rot+=c.vr;c.life-=.008;if(c.life<=0||c.y>canvas.height+50){confetti.splice(i,1);continue;}ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.rot);ctx.globalAlpha=Math.max(c.life,0);ctx.fillStyle=c.color;ctx.fillRect(-c.size/2,-c.size/2,c.size,c.size*.6);ctx.restore();}requestAnimationFrame(loop);}loop();
+
+// ===== SCREEN NAVIGATION =====
+function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+document.getElementById('startBtn').addEventListener('click',()=>{
+  startMusic();
+  goTo('screen2');
+});
+document.getElementById('next2').addEventListener('click',()=>goTo('screen3'));
+document.getElementById('next3').addEventListener('click',()=>goTo('screen4'));
+
+// ===== UNTOUCHABLE FRIEND BUTTON =====
+const notBtn=document.getElementById('notBtn'),dodgeMsg=document.getElementById('dodgeMsg');
+const msgs=["nope, try again 😌","too slow 😏","it keeps running…","nice try though 💙","you really want to click it huh","not today 😉","it's shy, leave it","only one right answer babe"];
+let msgIdx=0;
+function dodge(e){e.preventDefault();const maxX=Math.min(120,window.innerWidth*.3),maxY=80;const dx=(Math.random()-.5)*maxX*2,dy=(Math.random()-.5)*maxY*2;notBtn.style.transform=`translate(${dx}px, ${dy}px)`;dodgeMsg.textContent=msgs[msgIdx%msgs.length];msgIdx++;}
+notBtn.addEventListener('mouseover',dodge);notBtn.addEventListener('mousemove',dodge);notBtn.addEventListener('touchstart',dodge,{passive:false});notBtn.addEventListener('click',dodge);
+
+// ===== LOVE BUTTON =====
+const loveBtn=document.getElementById('loveBtn'),blushToon=document.getElementById('blushToon'),blushCaption=document.getElementById('blushCaption'),finalMsg=document.getElementById('finalMsg');
+loveBtn.addEventListener('click',()=>{blushToon.classList.add('show');blushCaption.classList.add('show');finalMsg.classList.add('show');const r=loveBtn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,120);dodgeMsg.textContent='';});
+
+// ===== ENVELOPE =====
+const envelope=document.getElementById('envelope'),letterBox=document.getElementById('letterBox'),envHint=document.getElementById('envHint');
+envelope.addEventListener('click',()=>{envelope.classList.add('open');setTimeout(()=>{letterBox.classList.add('show');envHint.style.display='none';},500);const r=envelope.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60);});
+</script>
+</body>
+</html>
